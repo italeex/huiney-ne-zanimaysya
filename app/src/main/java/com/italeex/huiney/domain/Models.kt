@@ -37,6 +37,22 @@ data class UnlockGrant(
     val createdAt: Long,
 )
 
+data class Note(
+    val id: Long,
+    val text: String,
+    val createdAt: Long,
+    val ruleId: Long? = null,
+)
+
+enum class EventType {
+    SESSION_START,
+    UNLOCK_GRANTED,
+    UNLOCK_DENIED,
+    BLOCKED_OPEN,
+    NOTE_ADDED,
+    NOTIFY_UNLOCK_OFFERED,
+}
+
 data class PolicySettings(
     val unlockDurationMin: Int = 5,
     val unlockCooldownSec: Int = 30,

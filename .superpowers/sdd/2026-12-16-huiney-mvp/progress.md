@@ -23,3 +23,7 @@ Task 13: complete (NotesScreenTest 2/2 PASS; записки и журнал)
 Task 14: complete (OnboardingScreenTest 2/2 PASS; настройки, онбординг, снятие DO)
 Task 10-14: Ruling: один коммит на UI-задачи — NavHost ссылается на все экраны сразу, пофайловые коммиты не собирались бы.
 Task 8: Ruling: отказ в разблокировке по уведомлению показывает своё уведомление с причиной (кулдаун/лимит); Accessibility пишет BLOCKED_OPEN в журнал.
+Task 15: complete (install-emulator.ps1 PASS; app запущен, онбординг рендерится, WatchdogService жив; WatchdogE2ETest + все 20 instrumented PASS)
+Task 15: Ruling: .ps1 с кириллицей сохранены в UTF-8 BOM — PowerShell 5.1 без BOM ломает парсинг.
+Task 15: Ruling: MainActivity стартует WatchdogService и просит POST_NOTIFICATIONS — иначе watchdog не жил до ребута.
+Task 16: complete (install-device.ps1, vault/Установка на телефон.md, Home/Журнал обновлены)

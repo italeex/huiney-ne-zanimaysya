@@ -16,3 +16,10 @@ Task 7: Ruling: экран блокировки сделан скроллиру�
 Task 8: complete (ShouldOfferUnlockTest 5/5 PASS; listener/notifier/receiver собираются)
 Task 9: complete (PlanCalculatorTest 2/2 PASS на эмуляторе; assembleDebug SUCCESS; watchdog, alarm, boot собраны)
 Task 9: Ruling: `PlanCalculator` получил фасад `startSession`/`grant` для тестов; `PlanRepository` не заводили.
+Task 10: complete (HomeScreenTest 2/2 PASS; тема, NavHost, главная, MainActivity)
+Task 11: complete (TargetsScreenTest 2/2 PASS; InstalledAppsProvider, normalizeHost)
+Task 12: complete (RuleValidationTest 6/6 PASS JVM; RulesScreenTest 2/2 PASS; валидация, список, редактор)
+Task 13: complete (NotesScreenTest 2/2 PASS; записки и журнал)
+Task 14: complete (OnboardingScreenTest 2/2 PASS; настройки, онбординг, снятие DO)
+Task 10-14: Ruling: один коммит на UI-задачи — NavHost ссылается на все экраны сразу, пофайловые коммиты не собирались бы.
+Task 8: Ruling: отказ в разблокировке по уведомлению показывает своё уведомление с причиной (кулдаун/лимит); Accessibility пишет BLOCKED_OPEN в журнал.

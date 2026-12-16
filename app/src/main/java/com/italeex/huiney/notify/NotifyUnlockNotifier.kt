@@ -45,6 +45,21 @@ object NotifyUnlockNotifier {
         runCatching { manager.notify(NOTIFICATION_ID, notification) }
     }
 
+    fun denied(context: Context, text: String) {
+        val manager = context.getSystemService(NotificationManager::class.java)
+        createChannel(context, manager)
+
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(android.R.drawable.ic_lock_lock)
+            .setContentTitle(context.getString(R.string.notify_unlock_denied_title))
+            .setContentText(text)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setAutoCancel(true)
+            .build()
+
+        runCatching { manager.notify(NOTIFICATION_ID + 1, notification) }
+    }
+
     private fun createChannel(context: Context, manager: NotificationManager) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val channel = NotificationChannel(

@@ -16,7 +16,7 @@ private val Context.dataStore by preferencesDataStore(name = "huiney_settings")
 
 class AppContainer(context: Context) {
 
-    private val appContext = context.applicationContext
+    val appContext: Context = context.applicationContext
 
     val database: HuineyDatabase = Room.databaseBuilder(
         appContext,

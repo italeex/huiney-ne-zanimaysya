@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="days_short">
+        <item>Пн</item>
+        <item>Вт</item>
+        <item>Ср</item>
+        <item>Чт</item>
+        <item>Пт</item>
+        <item>Сб</item>
+        <item>Вс</item>
+    </string-array>
+
     <string name="app_name">Huiney</string>
     <string name="device_admin_description">Huiney блокирует выбранные приложения по вашему расписанию</string>
     <string name="accessibility_description">Показывает экран блокировки поверх приложений из вашего списка</string>
@@ -17,7 +27,104 @@
     <string name="notify_unlock_title">%1$s: пришло сообщение</string>
     <string name="notify_unlock_text">Открыть приложение на 5 минут?</string>
     <string name="notify_unlock_action">Открыть на 5 минут</string>
+    <string name="notify_unlock_denied_title">Разблокировка недоступна</string>
+    <string name="notify_unlock_denied_cooldown">Подожди %1$d сек</string>
+    <string name="notify_unlock_denied_limit">Лимит разблокировок на сегодня</string>
 
     <string name="watchdog_channel">Huiney следит</string>
     <string name="watchdog_title">Huiney следит за фокусом</string>
+
+    <string name="mode_hard">Жёсткий режим</string>
+    <string name="mode_soft">Мягкий режим</string>
+
+    <string name="home_no_block">Нет блокировки</string>
+    <string name="home_blocked_until">Заблокировано до %1$s</string>
+    <string name="home_25">25 мин</string>
+    <string name="home_45">45 мин</string>
+    <string name="home_60">60 мин</string>
+    <string name="home_5">5 минут</string>
+    <string name="home_rules">Правила</string>
+    <string name="home_targets">Цели</string>
+    <string name="home_notes">Записки</string>
+    <string name="home_log">Журнал</string>
+    <string name="home_settings">Настройки</string>
+    <string name="home_onboarding">Права и режим</string>
+    <string name="home_unlock_left">Разблокировка ещё %1$d сек</string>
+    <string name="unlock_cooldown">Подожди %1$d сек</string>
+    <string name="unlock_limit">Лимит разблокировок на сегодня</string>
+
+    <string name="targets_title">Цели</string>
+    <string name="targets_tab_apps">Приложения</string>
+    <string name="targets_tab_sites">Сайты</string>
+    <string name="targets_search">Поиск</string>
+    <string name="targets_sites_note">Сайты работают только в Chrome и только в жёстком режиме</string>
+    <string name="targets_site_hint">например, tiktok.com</string>
+    <string name="targets_add">Добавить</string>
+    <string name="targets_empty_apps">Ничего не найдено</string>
+    <string name="targets_empty_sites">Сайтов пока нет</string>
+    <string name="targets_remove">Убрать</string>
+
+    <string name="rules_title">Правила</string>
+    <string name="rules_empty">Правил нет</string>
+    <string name="rules_add">Добавить правило</string>
+    <string name="rules_edit_title">Правило</string>
+    <string name="rules_name">Название</string>
+    <string name="rules_days">Дни</string>
+    <string name="rules_start">С</string>
+    <string name="rules_end">До</string>
+    <string name="rules_targets">Цели</string>
+    <string name="rules_save">Сохранить</string>
+    <string name="rules_delete">Удалить</string>
+    <string name="rules_no_targets">Целей пока нет — добавьте их на экране «Цели»</string>
+
+    <string name="notes_title">Записки</string>
+    <string name="notes_empty">Записок пока нет</string>
+    <string name="notes_hint">Что хотел сделать?</string>
+    <string name="notes_add">Добавить</string>
+    <string name="notes_delete">Удалить</string>
+    <string name="notes_delete_confirm">Удалить записку?</string>
+    <string name="notes_yes">Удалить</string>
+    <string name="notes_no">Отмена</string>
+
+    <string name="log_title">Журнал</string>
+    <string name="log_empty">Событий пока нет</string>
+    <string name="log_filter_all">Все</string>
+    <string name="log_filter_unlock">Разблокировки</string>
+    <string name="log_filter_notes">Записки</string>
+    <string name="event_session_start">Начата сессия</string>
+    <string name="event_unlock_granted">Разблокировка</string>
+    <string name="event_unlock_denied">Отказ в разблокировке</string>
+    <string name="event_blocked_open">Открыто заблокированное</string>
+    <string name="event_note_added">Записка</string>
+    <string name="event_notify_offered">Предложение разблокировки</string>
+
+    <string name="settings_title">Настройки</string>
+    <string name="settings_duration">Длительность разблокировки, мин (1–60)</string>
+    <string name="settings_cooldown">Кулдаун, сек (0–600)</string>
+    <string name="settings_limit">Лимит разблокировок в день (0–50)</string>
+    <string name="settings_notify_enabled">Предлагать разблокировку по уведомлениям</string>
+    <string name="settings_notify_packages">Пакеты для уведомлений</string>
+    <string name="settings_notify_add_hint">package.name</string>
+    <string name="settings_mode">Режим: %1$s</string>
+    <string name="settings_remove_do">Снять Device Owner</string>
+    <string name="settings_remove_do_confirm">Снять Device Owner? Это необратимо и разблокирует всё.</string>
+    <string name="settings_save">Сохранить</string>
+    <string name="settings_saved">Сохранено</string>
+    <string name="settings_yes">Снять</string>
+    <string name="settings_no">Отмена</string>
+
+    <string name="onboarding_title">Настройка Huiney</string>
+    <string name="onboarding_intro">Три доступа для жёсткой блокировки</string>
+    <string name="onboarding_accessibility">Спец. возможности (оверлей блокировки)</string>
+    <string name="onboarding_notifications">Доступ к уведомлениям (Telegram → 5 минут)</string>
+    <string name="onboarding_device_owner">Device Owner (жёсткая блокировка)</string>
+    <string name="onboarding_copy_command">Скопировать команду</string>
+    <string name="onboarding_open_accessibility">Открыть спец. возможности</string>
+    <string name="onboarding_open_notifications">Открыть доступ к уведомлениям</string>
+    <string name="onboarding_next">Далее</string>
+    <string name="onboarding_command_copied">Команда скопирована</string>
+    <string name="onboarding_hyperos">HyperOS: выйти из всех аккаунтов, удалить клоны приложений, включить USB-отладку (настройки безопасности)</string>
+    <string name="onboarding_ready">Включено</string>
+    <string name="onboarding_not_ready">Не включено</string>
+    <string name="onboarding_help">Помощь</string>
 </resources>

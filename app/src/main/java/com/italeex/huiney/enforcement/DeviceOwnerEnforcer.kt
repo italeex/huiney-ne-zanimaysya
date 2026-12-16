@@ -17,6 +17,11 @@ class DeviceOwnerEnforcer(private val context: Context) : Enforcer {
 
     override fun isAvailable(): Boolean = dpm.isDeviceOwnerApp(context.packageName)
 
+    fun clearDeviceOwner() {
+        if (!isAvailable()) return
+        runCatching { dpm.clearDeviceOwnerApp(context.packageName) }
+    }
+
     override fun apply(plan: EnforcementPlan) {
         if (!isAvailable()) return
 

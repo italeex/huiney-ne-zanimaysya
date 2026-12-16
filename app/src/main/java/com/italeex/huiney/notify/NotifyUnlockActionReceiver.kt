@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import com.italeex.huiney.HuineyApplication
+import com.italeex.huiney.R
 import com.italeex.huiney.domain.UnlockDecision
 import com.italeex.huiney.domain.UnlockSource
 import kotlinx.coroutines.CoroutineScope
@@ -19,6 +20,7 @@ class NotifyUnlockActionReceiver : BroadcastReceiver() {
         val container = (context.applicationContext as? HuineyApplication)?.container ?: return
 
         val pending = goAsync()
+        val appContext = context.applicationContext
         CoroutineScope(Dispatchers.Default).launch {
             try {
                 val settings = container.settings.settings.first()
@@ -29,12 +31,22 @@ class NotifyUnlockActionReceiver : BroadcastReceiver() {
                     reason = null,
                     settings = settings,
                 )
-                if (decision is UnlockDecision.Allowed) {
-                    val launch = context.packageManager.getLaunchIntentForPackage(packageName)
-                    if (launch != null) {
-                        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        context.startActivity(launch)
+                when (decision) {
+                    is UnlockDecision.Allowed -> {
+                        val launch = appContext.packageManager.getLaunchIntentForPackage(packageName)
+                        if (launch != null) {
+                            launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            appContext.startActivity(launch)
+                        }
                     }
+                    is UnlockDecision.Cooldown -> NotifyUnlockNotifier.denied(
+                        appContext,
+                        appContext.getString(R.string.notify_unlock_denied_cooldown, (decision.remainingMs / 1000).toInt()),
+                    )
+                    is UnlockDecision.DailyLimitReached -> NotifyUnlockNotifier.denied(
+                        appContext,
+                        appContext.getString(R.string.notify_unlock_denied_limit),
+                    )
                 }
             } finally {
                 pending.finish()

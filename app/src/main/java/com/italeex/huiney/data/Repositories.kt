@@ -36,6 +36,8 @@ class TargetRepository(private val dao: TargetDao) {
 
     val targets: Flow<List<Target>> = dao.observeAll().map { list -> list.map { it.toDomain() } }
 
+    suspend fun loadAll(): List<Target> = dao.getAll().map { it.toDomain() }
+
     suspend fun add(kind: TargetKind, value: String, title: String): Long =
         dao.upsert(TargetEntity(kind = kind.name, value = value, title = title))
 
@@ -46,6 +48,8 @@ class RuleRepository(private val dao: RuleDao) {
 
     val rules: Flow<List<Rule>> =
         combine(dao.observeRules(), dao.observeRefs()) { rules, refs -> assembleRules(rules, refs) }
+
+    suspend fun loadAll(): List<Rule> = dao.getRulesWithTargets()
 
     suspend fun save(rule: Rule) {
         val id = dao.upsertRule(

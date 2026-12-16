@@ -1,4 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Huiney</string>
+    <string name="device_admin_description">Huiney блокирует выбранные приложения по вашему расписанию</string>
+    <string name="accessibility_description">Показывает экран блокировки поверх приложений из вашего списка</string>
+
+    <string name="block_title">Хуйней не занимайся</string>
+    <string name="block_subtitle">%1$s заблокировано</string>
+    <string name="block_note_hint">Что хотел сделать? Запиши и вернись.</string>
+    <string name="block_save_note">Сохранить и вернуться</string>
+    <string name="block_back_to_work">Назад к работе</string>
+    <string name="block_five_minutes">5 минут</string>
+    <string name="block_cancel">Отменить</string>
+    <string name="block_countdown">Разблокировка через %1$d сек</string>
+
+    <string name="notify_unlock_channel">Предложение разблокировки</string>
+    <string name="notify_unlock_title">%1$s: пришло сообщение</string>
+    <string name="notify_unlock_text">Открыть приложение на 5 минут?</string>
+    <string name="notify_unlock_action">Открыть на 5 минут</string>
+
+    <string name="watchdog_channel">Huiney следит</string>
+    <string name="watchdog_title">Huiney следит за фокусом</string>
 </resources>

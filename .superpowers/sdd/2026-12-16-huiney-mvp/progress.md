@@ -8,3 +8,11 @@ Task 2: Ruling: тест плана «inactive at 17:59» неверен — о�
 Task 3: complete (testDebugUnitTest → 18/18 PASS)
 Task 4: complete (connectedDebugAndroidTest DatabaseTest → 4/4 PASS)
 Task 4: Ruling: DAO отдают сущности, сборка доменных `Rule`/`ManualSession` — методом @Transaction в DAO (проще, чем мапперы на каждую таблицу).
+Task 5: complete (testDebugUnitTest SettingsMapping → 2/2 PASS)
+Task 6: complete (DeviceOwnerSuspendTest → PASS на эмуляторе с DO; suspend и unsuspend Chrome подтверждены)
+Task 6: Ruling: добавлен `QUERY_ALL_PACKAGES` раньше плана — без него package visibility скрывает Chrome и тест ложно скипался.
+Task 7: complete (CountdownTest 3/3 PASS; BlockScreenTest 2/2 PASS на эмуляторе)
+Task 7: Ruling: экран блокировки сделан скроллируемым — на экране эмулятора кнопки уходили за границу.
+Task 8: complete (ShouldOfferUnlockTest 5/5 PASS; listener/notifier/receiver собираются)
+Task 9: complete (PlanCalculatorTest 2/2 PASS на эмуляторе; assembleDebug SUCCESS; watchdog, alarm, boot собраны)
+Task 9: Ruling: `PlanCalculator` получил фасад `startSession`/`grant` для тестов; `PlanRepository` не заводили.

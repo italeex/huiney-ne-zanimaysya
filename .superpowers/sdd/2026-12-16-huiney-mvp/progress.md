@@ -27,3 +27,9 @@ Task 15: complete (install-emulator.ps1 PASS; app запущен, онборди
 Task 15: Ruling: .ps1 с кириллицей сохранены в UTF-8 BOM — PowerShell 5.1 без BOM ломает парсинг.
 Task 15: Ruling: MainActivity стартует WatchdogService и просит POST_NOTIFICATIONS — иначе watchdog не жил до ребута.
 Task 16: complete (install-device.ps1, vault/Установка на телефон.md, Home/Журнал обновлены)
+Review (self, subagent упёрся в лимит): исправлено 4 Important:
+- DeviceOwnerEnforcer: Chrome URLBlocklist через ArrayList (не String[]), отдельный runCatching на операцию, трекинг suspend-нутых пакетов в SharedPreferences (переживает рестарт процесса).
+- UnlockRepository.changes (SharedFlow) + WatchdogService мержит его — грант применяется сразу, а не на следующей границе.
+- RuleRepository.save: deleteRefs перед вставкой — снятые цели правила больше не остаются.
+- BlockActivity: кнопка «5 минут» даёт глобальный грант (scopePackage=null), отказ показывает Toast (кулдаун/лимит), после гранта пинок WatchdogService.
+Проверка после фиксов: 43 JVM + 20 instrumented PASS.

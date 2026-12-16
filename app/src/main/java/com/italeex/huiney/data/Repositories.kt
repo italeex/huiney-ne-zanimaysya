@@ -27,6 +27,8 @@ import com.italeex.huiney.domain.UnlockGrant
 import com.italeex.huiney.domain.UnlockPolicy
 import com.italeex.huiney.domain.UnlockSource
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import java.time.Instant
@@ -62,6 +64,7 @@ class RuleRepository(private val dao: RuleDao) {
                 endMinute = rule.endMinute,
             ),
         )
+        dao.deleteRefs(id)
         dao.insertRefs(rule.targetIds.map { RuleTargetCrossRef(id, it) })
     }
 
@@ -122,6 +125,9 @@ class UnlockRepository(
     private val zone: ZoneId = ZoneId.systemDefault(),
 ) {
 
+    private val _changes = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    val changes: SharedFlow<Unit> = _changes
+
     suspend fun activeGrants(now: Long): List<UnlockGrant> = dao.activeGrants(now).map { it.toDomain() }
 
     suspend fun grantsToday(now: Long): List<UnlockGrant> {
@@ -158,6 +164,7 @@ class UnlockRepository(
             ),
         )
         events.log(EventType.UNLOCK_GRANTED, at = now, packageName = scopePackage, detail = reason)
+        _changes.tryEmit(Unit)
         return decision
     }
 

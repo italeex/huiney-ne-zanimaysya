@@ -54,6 +54,9 @@ abstract class RuleDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     abstract suspend fun insertRefs(refs: List<RuleTargetCrossRef>)
 
+    @Query("DELETE FROM rule_targets WHERE ruleId = :ruleId")
+    abstract suspend fun deleteRefs(ruleId: Long)
+
     @Query("UPDATE rules SET enabled = :enabled WHERE id = :id")
     abstract suspend fun setEnabled(id: Long, enabled: Boolean)
 

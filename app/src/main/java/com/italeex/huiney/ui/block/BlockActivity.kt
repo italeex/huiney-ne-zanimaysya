@@ -3,12 +3,15 @@ package com.italeex.huiney.ui.block
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.compose.setContent
-import androidx.lifecycle.lifecycleScope
 import androidx.activity.ComponentActivity
+import androidx.lifecycle.lifecycleScope
 import com.italeex.huiney.HuineyApplication
+import com.italeex.huiney.R
 import com.italeex.huiney.domain.UnlockDecision
 import com.italeex.huiney.domain.UnlockSource
+import com.italeex.huiney.enforcement.WatchdogService
 import com.italeex.huiney.ui.theme.HuineyTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -40,23 +43,33 @@ class BlockActivity : ComponentActivity() {
 
     private fun grantUnlock(packageName: String) {
         val container = (application as HuineyApplication).container
-        val scope = packageName.takeIf { it.isNotBlank() }
         lifecycleScope.launch {
             val settings = container.settings.settings.first()
             val decision = container.unlocks.grant(
                 now = System.currentTimeMillis(),
-                scopePackage = scope,
+                scopePackage = null,
                 source = UnlockSource.BUTTON,
                 reason = null,
                 settings = settings,
             )
             when (decision) {
                 is UnlockDecision.Allowed -> {
-                    val launch = scope?.let { packageManager.getLaunchIntentForPackage(it) }
+                    WatchdogService.start(this@BlockActivity)
+                    val launch = packageName.takeIf { it.isNotBlank() }
+                        ?.let { packageManager.getLaunchIntentForPackage(it) }
                     if (launch != null) startActivity(launch)
                     finish()
                 }
-                else -> Unit
+                is UnlockDecision.Cooldown -> Toast.makeText(
+                    this@BlockActivity,
+                    getString(R.string.unlock_cooldown, (decision.remainingMs / 1000).toInt()),
+                    Toast.LENGTH_LONG,
+                ).show()
+                is UnlockDecision.DailyLimitReached -> Toast.makeText(
+                    this@BlockActivity,
+                    R.string.unlock_limit,
+                    Toast.LENGTH_LONG,
+                ).show()
             }
         }
     }

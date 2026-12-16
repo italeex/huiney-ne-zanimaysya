@@ -48,6 +48,7 @@ class WatchdogService : Service() {
                 container.targets.targets.map { },
                 container.settings.settings.map { },
                 container.sessions.sessions.map { },
+                container.unlocks.changes.map { },
             ).collect {
                 recompute()
             }
